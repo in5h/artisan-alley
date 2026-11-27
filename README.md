@@ -155,7 +155,7 @@ FAST-NUCES
 - Pexels product photography
 - GitHub
 - Vercel
-- ChatGPT for UI refinement and documentation assistance.
+- ChatGPT for UI refinement,code writing help and documentation assistance.
 
 ---
 
