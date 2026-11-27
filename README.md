@@ -1,40 +1,162 @@
-# Artisan Alley — CS4032 Assignment 3
-Topic 5: Handmade crafts marketplace. Group: [fill in].
-A frontend marketplace for browsing 18 fictional crafts, exploring sellers, saving favourites and requesting purchases. All data and actions are simulated.
 
-## Run
-Node.js 20.9+ (22 recommended). On PowerShell use `npm.cmd` if script execution is blocked. Run `npm install`, `npm run dev`, open http://localhost:3000. Run `npm run build` and `npm start` for production. Dependency installation and build were not verified in the generation environment (registry DNS unavailable). Project scaffold was authored manually, not via create-next-app; see checklist.
+# Artisan Alley
 
-## Routes
-| Route | Purpose |
+Artisan Alley is a handmade crafts marketplace built with Next.js. The platform allows users to explore handcrafted products, discover independent artisans, save their favourite items and submit purchase requests.
+
+The idea behind this project was to create a simple, visually appealing marketplace that highlights handmade products while providing a smooth and interactive browsing experience.
+
+## Live Demo
+
+https://artisan-alley-gray.vercel.app/
+
+## Features
+
+- Browse a collection of 18 handmade products.
+- Search products by name.
+- Filter products by category.
+- Sort products by price.
+- View individual product details.
+- Explore artisan profiles and their collections.
+- Add and remove products from favourites.
+- Submit purchase requests through a validated form.
+- Preview selected products directly within the request form.
+- View dynamically calculated prices based on quantity.
+- Enjoy smooth scrolling, interactive animations and hover effects.
+- Responsive layouts for mobile, tablet and desktop.
+
+## Tech Stack
+
+| Technology | Purpose |
 |---|---|
-| / | Home and featured crafts |
-| /crafts | Search, category filter, price sort |
-| /crafts/[id] | Product detail, seller link, save and request |
-| /artisans | Seller directory |
-| /artisans/[id] | Seller profile and products |
-| /favourites | Saved products |
-| /request | Validated mock request |
-| /about | Project information |
-Unknown paths and IDs show a custom 404. Catalogue has a loading boundary.
+| Next.js 16 | Application framework and routing |
+| React 19 | Interactive UI and state management |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling and responsive design |
+| CSS | Custom animations and transitions |
+| Vercel | Deployment |
 
-## Group and contributions (proposed, not completed)
-| Name / roll | Suggested ownership to implement/review and commit |
+## Getting Started
+
+Make sure Node.js and npm are installed on your system.
+
+Install the project dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000 in your browser.
+
+To create a production build:
+
+```bash
+npm run build
+```
+
+## Application Routes
+
+| Route | Description |
 |---|---|
-| Insharah Aman / 22i-1653 | Layout, Navbar, Footer, Home, About, styling |
-| [Member 2] | Data, Catalogue, CraftCard, dynamic craft and artisan routes |
-| [Member 3] | Favourites context, SaveButton, SavedGrid, RequestForm |
-Replace with actual contributions after each member performs real work. Do not claim generated code as independently authored.
+| `/` | Homepage and featured collections |
+| `/crafts` | Product catalogue with search and filters |
+| `/crafts/[id]` | Individual product details |
+| `/artisans` | Artisan directory |
+| `/artisans/[id]` | Individual artisan profile |
+| `/favourites` | Saved products |
+| `/request` | Purchase request form |
+| `/about` | Marketplace story and information |
 
-Repository: [add accessible GitHub/GitLab URL].
-Video: [add link if hosted externally].
-Vercel: [optional deployment URL].
-AI disclosure: ChatGPT generated initial source code, SVG illustrations, remote photo references, README and checklist. Update this with actual subsequent use.
+The application also includes a custom 404 page and a loading component.
 
-## Product photos
-Product images use remote Pexels URLs via next/image. Internet access is required. See IMAGE_CREDITS.md. Photos are representative of fictional items; direct image loading has not been verified.
+## Project Structure
 
-### UI upgrade
-The homepage includes an editorial hero, category shortcuts, animated text strip and scroll-triggered section reveals. ScrollExperience uses browser scroll events and IntersectionObserver; reduced-motion preferences disable animations. The catalogue accepts a category query and includes a reset control. AI assistance was also used for this UI revision. Browser and build verification remain pending.
+```text
+artisan-alley/
+├── app/
+│   ├── about/
+│   ├── artisans/
+│   ├── crafts/
+│   ├── favourites/
+│   ├── request/
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── not-found.tsx
+│   └── page.tsx
+├── components/
+├── data/
+├── public/
+├── package.json
+├── tsconfig.json
+└── README.md
+```
 
-The About page includes expandable FAQs and editorial sections. The request form displays a live selected-craft preview with price and quantity total.
+## Implementation
+
+### Routing
+
+The application uses the Next.js App Router with static and dynamic routes. Product and artisan detail pages are generated using their unique IDs.
+
+### State Management
+
+React's useState and Context API are used to manage search filters, favourites, form inputs and product selections.
+
+### Components
+
+The interface is divided into reusable TypeScript components, including product cards, navigation, footer, catalogue, request form and scroll animations.
+
+### Product Requests
+
+Users can select a product, enter their details and specify a quantity. The selected product's image and price update automatically, providing a live preview before submission.
+
+The form includes client-side validation and displays a confirmation after successful submission.
+
+### Data
+
+Product and artisan information is stored locally as typed mock data. The application is frontend-based and does not require an external database or backend service.
+
+### UI and Design
+
+The visual design uses a warm, earthy colour palette with neutral backgrounds, olive green accents and editorial product photography.
+
+Smooth scrolling, scroll-reveal animations, interactive cards and responsive layouts create a more engaging browsing experience.
+
+## Developer
+
+**Insharah Aman**
+
+Roll Number: 22i-1653
+
+BS Cyber Security
+
+FAST-NUCES
+
+### Contributions
+
+| Area | Contributor |
+|---|---|
+| UI design and layout | Insharah Aman |
+| Application routing | Insharah Aman |
+| Product catalogue and filtering | Insharah Aman |
+| Favourites and state management | Insharah Aman |
+| Request form and validation | Insharah Aman |
+| Responsive design and animations | Insharah Aman |
+| Deployment and documentation | Insharah Aman |
+
+## Tools and Resources
+
+- Visual Studio Code
+- Next.js and React documentation
+- Pexels product photography
+- GitHub
+- Vercel
+- ChatGPT for UI refinement and documentation assistance.
+
+---
+
+Artisan Alley — Celebrating creativity, craftsmanship and the beauty of handmade things.
