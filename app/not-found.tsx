@@ -1,0 +1,2 @@
+import ActionLink from "@/components/ActionLink";
+export default function NotFound(){return <div className="space-y-5"><h1 className="text-5xl">404 — Not found</h1><p>That craft or page does not exist.</p><ActionLink href="/crafts" label="Back to collection"/></div>}

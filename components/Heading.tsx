@@ -1,0 +1,2 @@
+interface HeadingProps {title:string;subtitle:string}
+export default function Heading({title,subtitle}:HeadingProps){return <div className="mb-8"><h1 className="text-4xl md:text-5xl mb-3">{title}</h1><p className="text-stone-600">{subtitle}</p></div>}

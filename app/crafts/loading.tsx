@@ -1,0 +1,1 @@
+export default function Loading(){return <div role="status" className="animate-pulse p-8">Loading the collection…</div>}

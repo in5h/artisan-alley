@@ -1,0 +1,3 @@
+import type {Metadata} from 'next';import type {ReactNode} from 'react';import './globals.css';import ScrollExperience from '@/components/ScrollExperience';import Navbar from '@/components/Navbar';import Footer from '@/components/Footer';import {Favourites} from '@/components/Favourites';
+export const metadata:Metadata={title:{default:'Artisan Alley',template:'%s | Artisan Alley'},description:'Discover handmade crafts.'};
+export default function RootLayout({children}:{children:ReactNode}){return <html lang="en"><body><Favourites><ScrollExperience/><Navbar brand="Artisan Alley"/><main className="max-w-6xl mx-auto px-5 py-10 min-h-[70vh]">{children}</main><Footer brand="Artisan Alley"/></Favourites></body></html>}

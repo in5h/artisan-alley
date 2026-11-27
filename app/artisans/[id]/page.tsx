@@ -1,0 +1,4 @@
+import type {Metadata} from 'next';import {notFound} from 'next/navigation';import {sellers,crafts} from '@/data/crafts';import Heading from '@/components/Heading';import CraftCard from '@/components/CraftCard';
+interface Props {params:Promise<{id:string}>}
+export async function generateMetadata({params}:Props):Promise<Metadata>{const {id}=await params;const seller=sellers.find(x=>x.id===id);return {title:seller?.name??'Unknown artisan',description:seller?.bio??'Artisan not found'}}
+export default async function Profile({params}:Props){const {id}=await params;const seller=sellers.find(x=>x.id===id);if(!seller)notFound();return <><Heading title={seller.name} subtitle={`${seller.city} · ${seller.bio}`}/><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{crafts.filter(x=>x.sellerId===id).map(x=><CraftCard key={x.id} craft={x}/>)}</div></>}
