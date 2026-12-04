@@ -1,5 +1,2 @@
-import type {Metadata} from "next";
-import Heading from "@/components/Heading";
-import SavedGrid from "@/components/SavedGrid";import {crafts} from "@/data/crafts";
-export const metadata:Metadata={title:"Favourites",description:"View saved crafts."};
-export default function Saved(){return <><Heading title="Your favourites" subtitle="Saved for this browsing session."/><SavedGrid items={crafts}/></>}
+import {pageUser} from '@/lib/security';import {favourites} from '@/lib/operations';import CraftCard from '@/components/CraftCard';import Heading from '@/components/Heading';
+export const dynamic='force-dynamic';export default async function Saved(){await pageUser();const items=await favourites();return <><Heading title="Your favourites" subtitle="Saved to your account."/><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{items.map(x=><CraftCard key={x.id} craft={x.craft}/>)}</div>{!items.length&&<p>No favourites yet. Browse the collection to save crafts.</p>}</>}

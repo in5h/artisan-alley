@@ -1,0 +1,1 @@
+import {api} from '@/lib/security';import * as op from '@/lib/operations';export const GET=(r:Request)=>api(()=>{const q=new URL(r.url).searchParams;return op.listCrafts(q.get('q')?.slice(0,100),q.get('category')?.slice(0,60))});export const POST=(r:Request)=>api(async()=>op.saveCraft(await r.json()),201);

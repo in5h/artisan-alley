@@ -1,0 +1,72 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "mongodb"
+ url = env("DATABASE_URL")
+}
+enum Role {
+ USER
+ ARTISAN
+ ADMIN
+}
+enum Status {
+ PENDING
+ ACCEPTED
+ COMPLETED
+ CANCELLED
+}
+model User {
+ id String @id @default(auto()) @map("_id") @db.ObjectId
+ email String @unique
+ name String
+ password String
+ role Role @default(USER)
+ profile ArtisanProfile?
+ requests CustomRequest[]
+ favourites Favourite[]
+}
+model ArtisanProfile {
+ id String @id @map("_id")
+ userId String @unique @db.ObjectId
+ user User @relation(fields: [userId], references: [id])
+ name String
+ bio String
+ city String
+ crafts Craft[]
+}
+model Category {
+ id String @id @map("_id")
+ crafts Craft[]
+}
+model Craft {
+ id String @id @map("_id")
+ name String
+ category String
+ categoryRef Category @relation(fields: [category], references: [id])
+ price Int
+ sellerId String
+ seller ArtisanProfile @relation(fields: [sellerId], references: [id])
+ image String
+ description String
+ requests CustomRequest[]
+ favourites Favourite[]
+}
+model CustomRequest {
+ id String @id @default(auto()) @map("_id") @db.ObjectId
+ userId String @db.ObjectId
+ user User @relation(fields: [userId], references: [id])
+ craftId String
+ craft Craft @relation(fields: [craftId], references: [id])
+ quantity Int
+ status Status @default(PENDING)
+ createdAt DateTime @default(now())
+}
+model Favourite {
+ id String @id @default(auto()) @map("_id") @db.ObjectId
+ userId String @db.ObjectId
+ user User @relation(fields: [userId], references: [id])
+ craftId String
+ craft Craft @relation(fields: [craftId], references: [id])
+ @@unique([userId, craftId])
+}

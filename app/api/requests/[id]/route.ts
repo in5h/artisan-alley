@@ -1,0 +1,1 @@
+import {api} from '@/lib/security';import * as op from '@/lib/operations';type C={params:Promise<{id:string}>};export const PATCH=(r:Request,c:C)=>api(async()=>op.changeRequest((await c.params).id,await r.json()));export const DELETE=(_r:Request,c:C)=>api(async()=>op.changeRequest((await c.params).id,{},true));

@@ -1,4 +1,3 @@
 "use client";
-import {useFavourites} from './Favourites';
-interface SaveButtonProps {id:string}
-export default function SaveButton({id}:SaveButtonProps){const {ids,toggle}=useFavourites();const saved=ids.includes(id);return <button type="button" aria-pressed={saved} onClick={()=>toggle(id)} className="border border-stone-300 rounded-lg px-3 py-2 text-sm">{saved?'♥ Saved':'♡ Save'}</button>}
+import {useState} from 'react';import {usePathname,useRouter} from 'next/navigation';import {useSaved} from './FavouriteProvider';
+export default function SaveButton({id}:{id:string}){const ctx=useSaved();const router=useRouter();const path=usePathname();const [busy,setBusy]=useState(false);const [error,setError]=useState('');const saved=ctx?.ids.has(id)??false;return <div className="save-control"><button type="button" aria-pressed={saved} disabled={busy||!ctx?.ready} className="save-toggle" onClick={async()=>{if(!ctx||busy)return;if(!ctx.signedIn){router.push('/login?callbackUrl='+encodeURIComponent(path));return}setBusy(true);setError('');try{await ctx.toggle(id);if(path==='/favourites')router.refresh()}catch{setError('Could not update. Sign in or retry.')}finally{setBusy(false)}}}>{saved?'♥ Saved':'♡ Save'}</button>{error&&<span role="alert" className="text-xs text-red-700">{error}</span>}</div>}

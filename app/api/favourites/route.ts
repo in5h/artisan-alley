@@ -1,0 +1,1 @@
+import {api} from '@/lib/security';import * as op from '@/lib/operations';export const GET=()=>api(()=>op.favourites());export const POST=(r:Request)=>api(async()=>op.favourite(String((await r.json()).craftId)),201);
