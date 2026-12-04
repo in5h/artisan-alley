@@ -1,13 +1,14 @@
+import {cache} from 'react';
 import {auth} from '@/auth';
 import {prisma} from './prisma';
 import {NextResponse} from 'next/server';
 import {redirect} from 'next/navigation';
 import {z} from 'zod';
 export class HttpError extends Error{constructor(public status:number,message:string){super(message)}}
-export async function current(){
+export const current=cache(async function(){
  const s=await auth();
  return s?.user?.id?prisma.user.findUnique({where:{id:s.user.id},select:{id:true,email:true,name:true,role:true,profile:{select:{id:true}}}}):null;
-}
+});
 export async function requireUser(roles?:string[]){
  const u=await current();if(!u)throw new HttpError(401,'Please log in');
  if(roles&&!roles.includes(u.role))throw new HttpError(403,'Access denied');
