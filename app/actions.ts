@@ -13,8 +13,8 @@ export async function loginAction(_:State,f:FormData):Promise<State>{
 }
 export async function logoutAction(){await signOut({redirectTo:'/'})}
 export async function requestAction(_:State,f:FormData):Promise<State>{try{await op.createRequest(Object.fromEntries(f));revalidatePath('/dashboard');return {message:'Request submitted',ok:true}}catch(e){return failure(e)}}
-export async function craftAction(_:State,f:FormData):Promise<State>{try{const id=String(f.get('id')??'');await op.saveCraft(Object.fromEntries(f),id||undefined);revalidatePath('/');revalidatePath('/crafts');return {message:'Craft saved',ok:true}}catch(e){return failure(e)}}
-export async function deleteCraftAction(_:State,f:FormData):Promise<State>{try{await op.deleteCraft(String(f.get('id')));revalidatePath('/');revalidatePath('/crafts');return {message:'Craft deleted',ok:true}}catch(e){return failure(e)}}
+export async function craftAction(_:State,f:FormData):Promise<State>{try{const id=String(f.get('id')??'');await op.saveCraft(Object.fromEntries(f),id||undefined);revalidatePath('/');revalidatePath('/crafts');revalidatePath('/admin');revalidatePath('/artisan');return {message:'Craft saved',ok:true}}catch(e){return failure(e)}}
+export async function deleteCraftAction(_:State,f:FormData):Promise<State>{try{await op.deleteCraft(String(f.get('id')));revalidatePath('/');revalidatePath('/crafts');revalidatePath('/admin');revalidatePath('/artisan');return {message:'Craft deleted',ok:true}}catch(e){return failure(e)}}
 export async function requestStatusAction(_:State,f:FormData):Promise<State>{
  try{const id=String(f.get('id'));if(f.get('remove'))await op.changeRequest(id,{},true);
  else await op.changeRequest(id,{...(f.get('status')?{status:f.get('status')}:{}),...(f.get('quantity')?{quantity:f.get('quantity')}:{})});
