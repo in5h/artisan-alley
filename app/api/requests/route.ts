@@ -1,0 +1,1 @@
+import {api} from '@/lib/security';import * as op from '@/lib/operations';export const GET=()=>api(()=>op.requests());export const POST=(r:Request)=>api(async()=>op.createRequest(await r.json()),201);

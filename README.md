@@ -1,162 +1,100 @@
+# Artisan Alley — CS4032 Full-Stack Semester Project
 
-# Artisan Alley
+**Topic:** Handmade craft marketplace (Assignment 3 topic retained)  
+**Group:** G05 (individual submission, subject to instructor approval)  
+**Developer:** Insharah Aman · i22-1653  
+**Repository:** https://github.com/in5h/artisan-alley
 
-Artisan Alley is a handmade crafts marketplace built with Next.js. The platform allows users to explore handcrafted products, discover independent artisans, save their favourite items and submit purchase requests.
-
-The idea behind this project was to create a simple, visually appealing marketplace that highlights handmade products while providing a smooth and interactive browsing experience.
-
-## Live Demo
-
-https://artisan-alley-gray.vercel.app/
+## Stack
+Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, MongoDB, Prisma ORM 6, Auth.js Credentials, bcryptjs and Zod.
 
 ## Features
+- Existing Artisan Alley visual identity retained
+- Database-backed crafts, artisan profiles, categories, favourites and requests
+- 3 roles: USER, ARTISAN and ADMIN with server-side permission checks
+- Registration with bcrypt password hashing, session login and logout
+- Own-data restrictions on requests and artisan craft management
+- Server Components and Server Actions
+- Protected routing through Next.js 16 `proxy.ts` plus route-level checks
+- Search and category filtering, API CRUD and consistent JSON error responses
 
-- Browse a collection of 18 handmade products.
-- Search products by name.
-- Filter products by category.
-- Sort products by price.
-- View individual product details.
-- Explore artisan profiles and their collections.
-- Add and remove products from favourites.
-- Submit purchase requests through a validated form.
-- Preview selected products directly within the request form.
-- View dynamically calculated prices based on quantity.
-- Enjoy smooth scrolling, interactive animations and hover effects.
-- Responsive layouts for mobile, tablet and desktop.
+## Setup
 
-## Tech Stack
-
-| Technology | Purpose |
-|---|---|
-| Next.js 16 | Application framework and routing |
-| React 19 | Interactive UI and state management |
-| TypeScript | Type safety |
-| Tailwind CSS | Styling and responsive design |
-| CSS | Custom animations and transitions |
-| Vercel | Deployment |
-
-## Getting Started
-
-Make sure Node.js and npm are installed on your system.
-
-Install the project dependencies:
+Use Node.js 22+ and a MongoDB Atlas cluster. MongoDB requires a replica-set-capable deployment; Atlas provides one.
 
 ```bash
 npm install
-```
-
-Start the development server:
-
-```bash
+cp .env.example .env
+# Edit DATABASE_URL and AUTH_SECRET (never commit .env)
+npx prisma generate
+npx prisma db push
+npx prisma db seed
 npm run dev
 ```
 
-Open http://localhost:3000 in your browser.
+Create AUTH_SECRET using `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+On Windows PowerShell use `Copy-Item .env.example .env`. Open http://localhost:3000.
 
-To create a production build:
+**Important:** The assignment's MongoDB requirement conflicts with its `prisma migrate dev` requirement. MongoDB uses `prisma db push` rather than Prisma migration files. See `prisma/migrations/README.md`.
 
-```bash
-npm run build
-```
+## Demo accounts (seeded for development only)
 
-## Application Routes
+| Role | Email | Password | Page |
+| --- | --- | --- | --- |
+| Admin | admin@test.com | Admin@123 | /admin |
+| Customer | user@test.com | User@123 | /dashboard |
+| Artisan | clay@test.com | Artisan@123 | /artisan |
 
-| Route | Description |
-|---|---|
-| `/` | Homepage and featured collections |
-| `/crafts` | Product catalogue with search and filters |
-| `/crafts/[id]` | Individual product details |
-| `/artisans` | Artisan directory |
-| `/artisans/[id]` | Individual artisan profile |
-| `/favourites` | Saved products |
-| `/request` | Purchase request form |
-| `/about` | Marketplace story and information |
+**Remove/change public demonstration passwords before real deployment.**
 
-The application also includes a custom 404 page and a loading component.
+## Site routes
 
-## Project Structure
+| Page | Access |
+| --- | --- |
+| /, /about, /crafts, /crafts/[id], /artisans, /artisans/[id] | Public |
+| /login, /register | Logged-out visitors |
+| /dashboard, /favourites | Authenticated |
+| /request | USER |
+| /artisan | ARTISAN |
+| /admin | ADMIN |
 
-```text
-artisan-alley/
-├── app/
-│   ├── about/
-│   ├── artisans/
-│   ├── crafts/
-│   ├── favourites/
-│   ├── request/
-│   ├── globals.css
-│   ├── layout.tsx
-│   ├── not-found.tsx
-│   └── page.tsx
-├── components/
-├── data/
-├── public/
-├── package.json
-├── tsconfig.json
-└── README.md
-```
+## API documentation
 
-## Implementation
+| Method | Endpoint | Authentication | Role | Request body | Success |
+| --- | --- | --- | --- | --- | --- |
+| GET | /api/crafts?q=&category= | No | Public | — | 200 array |
+| GET | /api/crafts/[id] | No | Public | — | 200 craft |
+| POST | /api/crafts | Yes | ARTISAN/ADMIN | name,category,price,image,description, optional sellerId for admin | 201 craft |
+| PATCH/PUT | /api/crafts/[id] | Yes | Craft owner/ADMIN | craft fields | 200 craft |
+| DELETE | /api/crafts/[id] | Yes | Craft owner/ADMIN | — | 200 |
+| GET | /api/artisans | No | Public | — | 200 array |
+| POST | /api/register | No | Public | name,email,password | 201 account |
+| GET | /api/requests | Yes | Role-filtered | — | 200 array |
+| POST | /api/requests | Yes | USER | craftId,quantity | 201 request |
+| PATCH | /api/requests/[id] | Yes | Owner or assigned artisan/ADMIN | quantity/status | 200 request |
+| DELETE | /api/requests/[id] | Yes | Owner/ADMIN | — | 200 |
+| GET | /api/favourites | Yes | Account owner | — | 200 array |
+| POST | /api/favourites | Yes | Authenticated | craftId | 201 favourite |
+| DELETE | /api/favourites/[id] | Yes | Account owner | — | 200 |
+| GET | /api/admin/users | Yes | ADMIN | — | 200 safe user summaries |
 
-### Routing
+All API errors use `{"error":"Explanation"}`; expected statuses: 400 bad input, 401 unauthenticated, 403 forbidden, 404 missing entity, 500 unexpected server error. List search parameters are `q` and `category`.
 
-The application uses the Next.js App Router with static and dynamic routes. Product and artisan detail pages are generated using their unique IDs.
+## Data model and seed
+Six Prisma models: User, ArtisanProfile, Category, Craft, CustomRequest, Favourite. The `Favourite` model implements the many-to-many relationship. The seed loads three or more accounts, 18 crafts, artisan profiles and categories (over 20 records). Database diagram source: `docs/erd.md`.
 
-### State Management
+## Deployment
+Create MongoDB Atlas connection, add `DATABASE_URL`, `AUTH_SECRET`, `AUTH_TRUST_HOST=true` to Vercel environment variables and deploy. Apply `npx prisma db push` and `npx prisma db seed` to the chosen database before first use. Avoid publicly displaying seeded passwords on a real deployment.
 
-React's useState and Context API are used to manage search filters, favourites, form inputs and product selections.
+**Deployment and build have not been verified in this branch.** Do not claim bonus deployment marks until the live site and role flows are tested.
 
-### Components
+## Developer contributions
+| Member | Work |
+| --- | --- |
+| Insharah Aman (i22-1653) | Frontend UI, database design, APIs, Auth.js, server actions, role protection, tests and docs |
 
-The interface is divided into reusable TypeScript components, including product cards, navigation, footer, catalogue, request form and scroll animations.
+## Submission
+Create `Project_G05_i22-1653.zip` without `node_modules`, `.next` or `.env`. Confirm the single-member submission and MongoDB migration exception with the course instructor. Add the final demo video and deployed site links here once available.
 
-### Product Requests
-
-Users can select a product, enter their details and specify a quantity. The selected product's image and price update automatically, providing a live preview before submission.
-
-The form includes client-side validation and displays a confirmation after successful submission.
-
-### Data
-
-Product and artisan information is stored locally as typed mock data. The application is frontend-based and does not require an external database or backend service.
-
-### UI and Design
-
-The visual design uses a warm, earthy colour palette with neutral backgrounds, olive green accents and editorial product photography.
-
-Smooth scrolling, scroll-reveal animations, interactive cards and responsive layouts create a more engaging browsing experience.
-
-## Developer
-
-**Insharah Aman**
-
-Roll Number: 22i-1653
-
-BS Cyber Security
-
-FAST-NUCES
-
-### Contributions
-
-| Area | Contributor |
-|---|---|
-| UI design and layout | Insharah Aman |
-| Application routing | Insharah Aman |
-| Product catalogue and filtering | Insharah Aman |
-| Favourites and state management | Insharah Aman |
-| Request form and validation | Insharah Aman |
-| Responsive design and animations | Insharah Aman |
-| Deployment and documentation | Insharah Aman |
-
-## Tools and Resources
-
-- Visual Studio Code
-- Next.js and React documentation
-- Pexels product photography
-- GitHub
-- Vercel
-- ChatGPT for UI refinement,code writing help and documentation assistance.
-
----
-
-Artisan Alley — Celebrating creativity, craftsmanship and the beauty of handmade things.
+## AI disclosure
+ChatGPT assisted with backend scaffolding, route design, schema, permissions and documentation. Review and validate all generated code before submission.

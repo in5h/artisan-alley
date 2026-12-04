@@ -1,5 +1,2 @@
-import type {Metadata} from "next";
-import Heading from "@/components/Heading";
-import RequestForm from "@/components/RequestForm";import {crafts} from "@/data/crafts";
-export const metadata:Metadata={title:"Request",description:"Submit a simulated purchase request."};
-export default async function Request({searchParams}:{searchParams:Promise<{craft?:string|string[]}>}){const {craft}=await searchParams;const initialId=typeof craft==="string"&&crafts.some(x=>x.id===craft)?craft:"";return <><Heading title="Request a craft" subtitle="A demo only — no payment or real order."/><RequestForm items={crafts} initialId={initialId}/></>}
+import {pageUser} from '@/lib/security';import {prisma} from '@/lib/prisma';import Heading from '@/components/Heading';import RequestForm from '@/components/RequestForm';
+export const dynamic='force-dynamic';export default async function Request({searchParams}:{searchParams:Promise<{craft?:string|string[]}>}){await pageUser(['USER']);const {craft}=await searchParams;const crafts=await prisma.craft.findMany();const initialId=typeof craft==='string'&&crafts.some(x=>x.id===craft)?craft:'';return <><Heading title="Request a craft" subtitle="Submit a request to an artisan. No online payment is collected."/><RequestForm items={crafts} initialId={initialId}/></>}

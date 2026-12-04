@@ -1,0 +1,1 @@
+"use client";export default function Error({reset}:{error:Error;reset:()=>void}){return <div role="alert" className="rounded-2xl bg-white border p-8"><h2 className="text-2xl">This page could not load</h2><p className="my-4">Please try again. Your saved data is safe.</p><button className="underline" onClick={reset}>Try again</button></div>}

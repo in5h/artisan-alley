@@ -1,0 +1,1 @@
+import {api,requireUser} from '@/lib/security';import {prisma} from '@/lib/prisma';export const GET=()=>api(async()=>{await requireUser(['ADMIN']);return prisma.user.findMany({select:{id:true,email:true,name:true,role:true}})});

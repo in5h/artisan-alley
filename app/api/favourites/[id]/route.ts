@@ -1,0 +1,1 @@
+import {api} from '@/lib/security';import {favourite} from '@/lib/operations';type C={params:Promise<{id:string}>};export const DELETE=(_r:Request,c:C)=>api(async()=>favourite((await c.params).id,true));
