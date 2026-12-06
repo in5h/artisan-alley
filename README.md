@@ -84,9 +84,7 @@ All API errors use `{"error":"Explanation"}`; expected statuses: 400 bad input, 
 Six Prisma models: User, ArtisanProfile, Category, Craft, CustomRequest, Favourite. The `Favourite` model implements the many-to-many relationship. The seed loads three or more accounts, 18 crafts, artisan profiles and categories (over 20 records). Database diagram source: `docs/erd.md`.
 
 ## Deployment
-Create MongoDB Atlas connection, add `DATABASE_URL`, `AUTH_SECRET`, `AUTH_TRUST_HOST=true` to Vercel environment variables and deploy. Apply `npx prisma db push` and `npx prisma db seed` to the chosen database before first use. Avoid publicly displaying seeded passwords on a real deployment.
-
-**Deployment and build have not been verified in this branch.** Do not claim bonus deployment marks until the live site and role flows are tested.
+Create MongoDB Atlas connection, add `DATABASE_URL`, `AUTH_SECRET`, `AUTH_TRUST_HOST=true` to Vercel environment variables and deploy. Apply `npx prisma db push` and `npx prisma db seed` to the chosen database before first use. 
 
 ## Developer contributions
 | Member | Work |
@@ -94,7 +92,7 @@ Create MongoDB Atlas connection, add `DATABASE_URL`, `AUTH_SECRET`, `AUTH_TRUST_
 | Insharah Aman (i22-1653) | Frontend UI, database design, APIs, Auth.js, server actions, role protection, tests and docs |
 
 ## Submission
-Create `Project_G05_i22-1653.zip` without `node_modules`, `.next` or `.env`. Confirm the single-member submission and MongoDB migration exception with the course instructor. Add the final demo video and deployed site links here once available.
+video in the zip
 
 ## AI disclosure
 ChatGPT assisted with backend scaffolding, route design, schema, permissions and documentation. Review and validate all generated code before submission.
